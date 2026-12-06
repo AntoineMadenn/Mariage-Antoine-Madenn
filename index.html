@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madenn &amp; Antoine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+SC:wght@500;600&display=swap">
+<style>
+/* Layout : page éditoriale portée par les photos. Prénoms en Alex Brush, texte en Cormorant Garamond, petites capitales en Cormorant SC, palette vert-de-gris choisie par les mariés (thème clair unique). */
+:root {
+  /* Couleurs choisies par Madenn et Antoine */
+  --title: #34433D;   /* gros titres */
+  --ink: #57645B;     /* tout le reste */
+  --soft: #CED2C1;    /* teinte claire */
+  --bg: #fbfbf8;
+  --surface: #ffffff;
+  --muted: #57645B;
+  --line: #CED2C1;
+  --accent: #34433D;
+  --accent-soft: color-mix(in srgb, #CED2C1 45%, #ffffff);
+  --gold: #57645B;
+  --ph-a: #CED2C1;
+  --ph-b: #57645B;
+  --todo-bg: #f7ecd2;
+  --todo-fg: #7a5a10;
+  --script: "Alex Brush", "Snell Roundhand", cursive;
+  --display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --body: "Cormorant Garamond", Garamond, Georgia, serif;
+  --caps: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --radius: 18px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.6; font-weight: 500; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 760px; }
+
+/* Navigation */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.mono { font-family: var(--script); font-size: 30px; line-height: 1; text-decoration: none; color: var(--title); white-space: nowrap; }
+.mono i { font-style: normal; color: var(--ink); }
+.mono.logo { display: block; line-height: 0; }
+.mono.logo img { display: block; height: 52px; width: auto; }
+.footer-logo { display: block; height: 96px; width: auto; margin: 0 auto 14px; }
+.links { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.links::-webkit-scrollbar { display: none; }
+.links a { text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.links a:hover { background: var(--accent-soft); color: var(--title); }
+.links a.cta { background: var(--title); color: #fff; }
+
+/* Emplacements photo : un dégradé avec légende tant que la photo n'est pas là */
+.photo { position: relative; overflow: hidden; border-radius: var(--radius); background: linear-gradient(135deg, var(--ph-a), var(--ph-b)); max-width: 100%; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .ph-label { position: absolute; left: 16px; bottom: 14px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(0,0,0,.28); padding: 4px 10px; border-radius: 999px; }
+
+/* Ouverture */
+.hero { padding-block: 20px 0; }
+.hero .photo { aspect-ratio: 16 / 9; min-height: 440px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #57645B, #34433D); }
+.hero .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.6) 100%); }
+.hero-text { position: relative; z-index: 1; padding: clamp(22px, 5vw, 56px); color: #fff; display: grid; gap: 14px; width: 100%; }
+.hero .eyebrow { font-family: var(--caps); letter-spacing: .18em; font-size: 18px; font-weight: 600; margin: 0; opacity: .95; }
+.hero h1 { font-family: var(--script); font-weight: 400; font-size: clamp(64px, 12vw, 150px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.hero h1 i { font-style: normal; color: #CED2C1; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; font-size: 21px; }
+.hero-meta strong { font-weight: 600; letter-spacing: .04em; }
+.countdown { display: flex; gap: 8px; font-variant-numeric: tabular-nums; }
+.countdown div { background: rgba(255,255,255,.16); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 6px 12px; text-align: center; min-width: 64px; }
+.countdown strong { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; line-height: 1.1; }
+.countdown span { font-family: var(--caps); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; opacity: .85; }
+
+section { padding-block: 80px; }
+.kicker { font-family: var(--caps); letter-spacing: .18em; font-size: 19px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(42px, 6vw, 62px); line-height: 1.05; margin: 0 0 24px; color: var(--title); text-wrap: balance; }
+h3 { font-size: 21px; font-weight: 700; margin: 0 0 4px; color: var(--title); }
+p { margin: 0 0 14px; max-width: 65ch; }
+.lead { font-size: 22px; line-height: 1.55; }
+.todo { background: var(--todo-bg); color: var(--todo-fg); border-radius: 4px; padding: 0 5px; font-size: .9em; font-weight: 500; }
+.alt { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* Bienvenue */
+.welcome { padding-bottom: 0; }
+.welcome-text { text-align: center; }
+.welcome-text p { margin-inline: auto; }
+.welcome-band { background: var(--soft); margin-top: 48px; padding-block: 48px; }
+.gallery { display: flex; justify-content: center; gap: clamp(16px, 5vw, 64px); }
+.gallery .photo { flex: 0 1 180px; min-width: 0; aspect-ratio: 3 / 4; border-radius: 0; background: var(--surface); }
+@media (max-width: 560px) { .gallery { gap: 12px; } .welcome-band { padding-block: 28px; margin-top: 32px; } }
+
+/* Programme */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.split > * { min-width: 0; }
+.split .photo { aspect-ratio: 4 / 5; position: sticky; top: 84px; }
+.day { display: flex; align-items: baseline; gap: 12px; font-family: var(--caps); font-size: 18px; letter-spacing: .14em; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.timeline { list-style: none; margin: 0 0 36px; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.timeline time { font-family: var(--display); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--title); font-variant-numeric: tabular-nums; }
+.timeline p { margin: 0; color: var(--muted); }
+
+/* Lieux */
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 720px; margin-inline: auto; }
+.place { display: grid; gap: 14px; align-content: start; }
+.place .photo { aspect-ratio: 4 / 3; }
+.place .kind { font-family: var(--caps); font-size: 17px; letter-spacing: .12em; font-weight: 600; color: var(--ink); }
+.place h3 { font-family: var(--display); font-size: 32px; font-weight: 600; line-height: 1.1; margin: 2px 0 4px; }
+.place address { font-style: normal; color: var(--muted); margin-bottom: 6px; }
+.place a { font-weight: 700; font-size: 18px; }
+
+/* Hébergement */
+.stay { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.stay > * { min-width: 0; }
+.stay .photo { aspect-ratio: 1 / 1; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 26px 0; }
+.facts div { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
+.facts strong { font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.05; color: var(--title); font-variant-numeric: tabular-nums; }
+.facts strong .todo { font-family: var(--body); font-size: 14px; }
+.facts span { font-size: 16px; color: var(--muted); line-height: 1.4; }
+.reco { border-left: 3px solid var(--soft); padding-left: 16px; }
+.steps { list-style: none; counter-reset: s; margin: 24px 0 18px; padding: 0; display: grid; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--title); color: #fff; font-weight: 700; font-size: 18px; }
+.note { font-size: 17px; color: var(--muted); }
+
+/* Infos pratiques */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.info { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.alt .info { background: var(--bg); }
+.info p { margin-bottom: 8px; color: var(--muted); }
+.info p:last-child { margin-bottom: 0; }
+.info h3 { margin-bottom: 10px; }
+
+/* RSVP */
+.rsvp-box { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 4vw, 40px); }
+form { display: grid; gap: 20px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+label { display: grid; gap: 6px; font-weight: 700; font-size: 18px; color: var(--title); }
+input, select, textarea { font: inherit; font-size: 18px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+textarea { min-height: 96px; resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { font-weight: 700; font-size: 18px; color: var(--title); margin-bottom: 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choices label { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.choices input { width: auto; accent-color: var(--accent); margin: 0; }
+button { font: inherit; font-size: 19px; font-weight: 700; background: var(--title); color: #fff; border: 0; border-radius: 999px; padding: 14px 30px; cursor: pointer; justify-self: start; }
+button:hover { filter: brightness(1.08); }
+.thanks { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 0; }
+
+/* Photos */
+.photos-box { border: 1.5px dashed var(--soft); border-radius: var(--radius); background: var(--bg); padding: clamp(24px, 5vw, 44px); display: grid; justify-items: center; text-align: center; gap: 6px; color: var(--title); }
+.photos-box p { margin: 0; color: var(--ink); }
+.photos-box .lead { color: var(--title); margin-top: 8px; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+summary { cursor: pointer; font-weight: 700; font-size: 21px; color: var(--title); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); font-size: 28px; line-height: .8; color: var(--accent); }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; color: var(--muted); }
+
+footer { padding-block: 64px; text-align: center; color: var(--ink); font-size: 18px; border-top: 1px solid var(--line); }
+footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display: block; margin-bottom: 6px; }
+
+@media (max-width: 860px) {
+  .split, .stay { grid-template-columns: minmax(0, 1fr); }
+  .split .photo { position: relative; top: 0; aspect-ratio: 16 / 10; }
+  .stay .photo { aspect-ratio: 16 / 10; order: -1; }
+  .places { grid-template-columns: minmax(0, 1fr); }
+  .place .photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  section { padding-block: 56px; }
+  .hero .photo { aspect-ratio: auto; min-height: 520px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .timeline li { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+  .timeline time { font-size: 23px; }
+  .mono { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="mono logo" href="#top" aria-label="Madenn &amp; Antoine, retour en haut"><img src="images/logo.png" alt="" width="36" height="54"></a>
+    <div class="links">
+      <a href="#programme">Programme</a>
+      <a href="#lieux">Lieux</a>
+      <a href="#hebergement">Hébergement</a>
+      <a href="#infos">Infos pratiques</a>
+      <a href="#faq">Questions</a>
+      <a href="#photos">Photos</a>
+      <a class="cta" href="#rsvp">RSVP</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="photo">
+      <img src="images/couple-1.jpg" alt="Madenn et Antoine" style="object-position: 50% 28%" onerror="this.remove()">
+      <div class="hero-text">
+        <p class="eyebrow">Nous nous marions</p>
+        <h1>Madenn <i>&amp;</i> Antoine</h1>
+        <div class="hero-meta">
+          <span><strong>Samedi 7 août 2027</strong> · Puymoyen, Charente</span>
+          <div class="countdown" aria-label="Compte à rebours jusqu'au mariage">
+            <div><strong id="cd-days">–</strong><span>jours</span></div>
+            <div><strong id="cd-hours">–</strong><span>heures</span></div>
+            <div><strong id="cd-min">–</strong><span>min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <div class="wrap narrow welcome-text">
+      <p class="kicker">Bienvenue</p>
+      <h2>Nous avons hâte de fêter ce jour avec vous</h2>
+      <p class="lead">Nous vous invitons à partager un week-end pour célébrer notre union. Plus que tout, nous avons envie de profiter de ces moments avec ceux que nous aimons : nos familles et nos amis.</p>
+      <p>Vous trouverez ici tout ce qu'il faut savoir : le programme, les lieux, où dormir, comment venir, et le formulaire pour nous dire si vous serez là.</p>
+      <p class="note">Le site sera mis à jour au fil des mois. Pensez à y repasser avant le jour J.</p>
+    </div>
+    <div class="welcome-band">
+      <div class="wrap gallery">
+        <div class="photo"><img src="images/couple-3.jpg" alt="Madenn et Antoine" style="object-position: 50% 25%" onerror="this.remove()"></div>
+        <div class="photo"><img src="images/couple-2.jpg" alt="Madenn et Antoine" style="object-position: 50% 30%" onerror="this.remove()"></div>
+        <div class="photo"><img src="images/couple-4.jpg" alt="Madenn et Antoine" style="object-position: 50% 25%" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programme" class="alt">
+    <div class="wrap split">
+      <div class="photo">
+        <img src="images/eglise.jpg" alt="L'église de Puymoyen" onerror="this.remove()">
+      </div>
+      <div>
+        <p class="kicker">Le week-end</p>
+        <h2>Programme</h2>
+        <p class="day">Samedi 7 août</p>
+        <ol class="timeline">
+          <li><time>14h00</time><div><h3>Mariage civil</h3><p>Mairie de Puymoyen. La salle est petite, tout le monde ne pourra pas rentrer, mais des fenêtres permettent de voir la cérémonie. Si vous le souhaitez, vous pouvez nous retrouver à l'Église. <span class="todo">horaire à confirmer</span></p></div></li>
+          <li><time>15h00</time><div><h3>Cérémonie religieuse</h3><p>Église de Puymoyen, juste après la mairie.</p></div></li>
+          <li><time>16h30</time><div><h3>Vin d'honneur</h3><p>Château de la Pouyade. <span class="todo">horaire à confirmer</span></p></div></li>
+          <li><time>19h30</time><div><h3>Dîner</h3><p>Château de la Pouyade. <span class="todo">horaire à confirmer</span></p></div></li>
+          <li><time>23h00</time><div><h3>Soirée dansante</h3><p>Jusqu'au bout de la nuit.</p></div></li>
+        </ol>
+        <p class="day">Dimanche 8 août</p>
+        <ol class="timeline">
+          <li><time>12h00</time><div><h3>Brunch</h3><p>Au Château de la Pouyade, pour prolonger la fête en douceur.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="lieux">
+    <div class="wrap">
+      <p class="kicker">Où nous retrouver</p>
+      <h2>Les lieux</h2>
+      <div class="places">
+        <article class="place">
+          <div class="photo">
+            <img src="images/eglise.jpg" alt="L'église de Puymoyen" style="object-position: 50% 45%" onerror="this.remove()">
+          </div>
+          <div>
+            <span class="kind">Mariage civil et cérémonie religieuse</span>
+            <h3>Mairie et église de Puymoyen</h3>
+            <address>Puymoyen (16400)</address>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+de+Puymoyen" target="_blank" rel="noopener">Mairie sur la carte →</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89glise+Puymoyen" target="_blank" rel="noopener">Église sur la carte →</a>
+          </div>
+        </article>
+        <article class="place">
+          <div class="photo">
+            <img src="images/chateau.jpg" alt="Le Château de la Pouyade" onerror="this.remove()">
+          </div>
+          <div>
+            <span class="kind">Réception et brunch</span>
+            <h3>Château de la Pouyade</h3>
+            <address>36 rue de l'Ancienne Mairie, 16710 Saint-Yrieix-sur-Charente<br>À une dizaine de minutes de l'église</address>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau+de+la+Pouyade" target="_blank" rel="noopener">Voir sur la carte →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hebergement" class="alt">
+    <div class="wrap stay">
+      <div>
+        <p class="kicker">Dormir sur place</p>
+        <h2>Hébergement</h2>
+        <p class="lead">Le Château de la Pouyade propose des chambres sur place, réparties entre le château, la résidence de l'Internat et un chalet. Elles sont en très bon état et à un prix abordable.</p>
+        <div class="facts">
+          <div><strong>≈ 40</strong><span>chambres sur place</span></div>
+          <div><strong>3</strong><span>bâtiments : château, Internat, chalet</span></div>
+          <div><strong><span class="todo">à venir</span></strong><span>prix par nuit</span></div>
+        </div>
+        <p class="reco"><strong>Nous vous recommandons vivement de dormir sur place.</strong> Les prix sont corrects, et vous n'aurez pas de route à faire après la soirée : pas de souci de sécurité, vous pouvez profiter de la fête jusqu'au bout.</p>
+        <h3>Comment réserver</h3>
+        <ol class="steps">
+          <li><div><strong>Prévenez-nous</strong> que vous souhaitez une chambre, dans le <a href="#rsvp">formulaire de réponse</a> ou en nous écrivant.</div></li>
+          <li><div><strong>Nous nous occupons du reste</strong> : nous transmettons votre demande au château.</div></li>
+          <li><div><strong>Vous réglez directement au château</strong>, sur place le jour même ou un peu avant.</div></li>
+        </ol>
+        <p class="note">Vous préférez dormir ailleurs ? Angoulême et ses environs offrent hôtels, gîtes et chambres d'hôtes. Août est une période chargée : réservez tôt.</p>
+      </div>
+      <div class="photo">
+        <img src="images/chateau.jpg" alt="Le Château de la Pouyade" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+
+  <section id="infos">
+    <div class="wrap">
+      <p class="kicker">Bon à savoir</p>
+      <h2>Infos pratiques</h2>
+      <div class="info-grid">
+        <div class="info">
+          <h3>Venir</h3>
+          <p>Puymoyen est à une dizaine de minutes au sud d'Angoulême.</p>
+          <p>En train, la gare d'Angoulême est desservie par le TGV depuis Paris et Bordeaux.</p>
+          <p><span class="todo">Navette ou covoiturage : à préciser</span></p>
+        </div>
+        <div class="info">
+          <h3>Se garer</h3>
+          <p><strong>Puymoyen :</strong> parkings de la mairie, de l'église et de la salle des fêtes.</p>
+          <p><strong>Château :</strong> parking directement dans l'enceinte du château.</p>
+        </div>
+        <div class="info">
+          <h3>Tenue</h3>
+          <p>Tenue habillée de rigueur : costume pour les hommes.</p>
+          <p>Mesdames, nous vous remercions de laisser le blanc à la mariée.</p>
+          <p>En plein mois d'août, pensez aussi au chapeau et à des chaussures confortables pour le vin d'honneur.</p>
+        </div>
+        <div class="info">
+          <h3>Une question ?</h3>
+          <p>N'hésitez pas à nous contacter :</p>
+          <p><a href="mailto:am.mallet33@gmail.com">am.mallet33@gmail.com</a><br><a href="tel:+33601294856">06 01 29 48 56</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="alt">
+    <div class="wrap narrow">
+      <p class="kicker">RSVP</p>
+      <h2>Serez-vous des nôtres ?</h2>
+      <p>Merci de répondre avant le <strong>29 mai 2027</strong>.</p>
+      <p class="note">Seuls les +1 nommés sur votre invitation sont conviés. Merci de votre compréhension.</p>
+      <div class="rsvp-box">
+        <form id="rsvp-form" novalidate>
+          <div class="row">
+            <label for="rsvp-name">Nom et prénom
+              <input id="rsvp-name" name="name" type="text" autocomplete="name" required>
+            </label>
+            <label for="rsvp-email">E-mail
+              <input id="rsvp-email" name="email" type="email" autocomplete="email">
+            </label>
+          </div>
+          <fieldset>
+            <legend>Vous serez présent(e) ?</legend>
+            <div class="choices">
+              <label><input type="radio" id="rsvp-yes" name="attending" value="oui" checked> Oui, avec joie</label>
+              <label><input type="radio" id="rsvp-no" name="attending" value="non"> Non, malheureusement</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label for="rsvp-adults">Nombre d'adultes
+              <select id="rsvp-adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+            <label for="rsvp-kids">Nombre d'enfants
+              <select id="rsvp-kids" name="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Serez-vous des nôtres pour le brunch ?</legend>
+            <div class="choices">
+              <label><input type="radio" id="rsvp-brunch-yes" name="brunch" value="oui" checked> Oui</label>
+              <label><input type="radio" id="rsvp-brunch-no" name="brunch" value="non"> Non</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Souhaitez-vous dormir au château ?</legend>
+            <div class="choices">
+              <label><input type="radio" id="rsvp-stay-yes" name="stay" value="oui"> Oui, réservez-nous une chambre</label>
+              <label><input type="radio" id="rsvp-stay-no" name="stay" value="non" checked> Non merci</label>
+            </div>
+          </fieldset>
+          <label for="rsvp-diet">Régime alimentaire ou allergies
+            <input id="rsvp-diet" name="diet" type="text" placeholder="Végétarien, sans gluten, allergie aux fruits à coque…">
+          </label>
+          <label for="rsvp-msg">Un petit mot pour nous
+            <textarea id="rsvp-msg" name="message"></textarea>
+          </label>
+          <button type="submit">Envoyer ma réponse</button>
+          <p class="note">Aperçu : les réponses seront envoyées dans votre Google Sheet une fois le site en ligne.</p>
+          <p class="thanks" id="rsvp-thanks" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <p class="kicker">Vos questions</p>
+      <h2>Questions fréquentes</h2>
+      <details><summary>Les enfants sont-ils les bienvenus ?</summary><p>Oui, les enfants sont les bienvenus ! Indiquez leur nombre dans le formulaire de réponse.</p></details>
+      <details><summary>Puis-je venir accompagné(e) ?</summary><p>Seuls les +1 nommés sur votre invitation sont conviés. En cas de doute, demandez-nous.</p></details>
+      <details><summary>Faut-il assister aux deux cérémonies ?</summary><p>Non. La salle de la mairie est petite et tout le monde ne pourra pas rentrer, mais des fenêtres permettent de voir la cérémonie. Si vous le souhaitez, vous pouvez nous retrouver directement à l'église à 15h.</p></details>
+      <details><summary>Y aura-t-il un brunch le lendemain ?</summary><p>Oui, le dimanche 8 août à 12h, au Château de la Pouyade. Dites-nous si vous serez là dans le formulaire RSVP.</p></details>
+    </div>
+  </section>
+
+  <section id="photos" class="alt">
+    <div class="wrap narrow">
+      <p class="kicker">Souvenirs</p>
+      <h2>Photos</h2>
+      <div class="photos-box">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="5" y="12" width="38" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <p class="lead">Après le mariage, nous déposerons ici les photos de la journée.</p>
+        <p>Vous pourrez les regarder et les télécharger librement pour garder un souvenir de ce week-end avec nous.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-logo" src="images/logo.png" alt="" width="64" height="96">
+    <span class="mono">Madenn <i>&amp;</i> Antoine</span>
+    7 août 2027 · Puymoyen
+  </div>
+</footer>
+
+<script>
+(function () {
+  var target = Date.UTC(2027, 7, 7, 13, 0, 0); // 7 août 2027, 15h heure de Paris
+  function tick() {
+    var ms = Math.max(0, target - Date.now());
+    document.getElementById('cd-days').textContent = Math.floor(ms / 86400000);
+    document.getElementById('cd-hours').textContent = Math.floor(ms / 3600000) % 24;
+    document.getElementById('cd-min').textContent = Math.floor(ms / 60000) % 60;
+  }
+  tick(); setInterval(tick, 30000);
+
+  var form = document.getElementById('rsvp-form');
+  var thanks = document.getElementById('rsvp-thanks');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('rsvp-name');
+    if (!name.value.trim()) {
+      thanks.textContent = 'Indiquez votre nom pour que nous sachions qui répond.';
+      thanks.hidden = false; name.focus(); return;
+    }
+    var yes = document.getElementById('rsvp-yes').checked;
+    thanks.textContent = yes
+      ? 'Merci ' + name.value.trim() + ' ! Nous avons hâte de vous voir le 7 août.'
+      : 'Merci ' + name.value.trim() + ' de nous avoir prévenus. Vous nous manquerez.';
+    thanks.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
