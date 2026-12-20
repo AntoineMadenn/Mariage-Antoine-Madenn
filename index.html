@@ -410,7 +410,6 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
             <textarea id="rsvp-msg" name="message"></textarea>
           </label>
           <button type="submit">Envoyer ma réponse</button>
-          <p class="note">Aperçu : les réponses seront envoyées dans votre Google Sheet une fois le site en ligne.</p>
           <p class="thanks" id="rsvp-thanks" hidden></p>
         </form>
       </div>
@@ -460,6 +459,8 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
   }
   tick(); setInterval(tick, 30000);
 
+  // Adresse de l'application Web Google Apps Script (vide = mode aperçu, rien n'est envoyé)
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3tJvxSmECwW-Gk4uDHwYy7B5DMdmPKJJMrmAEXsic0C23LKsF-4eJe_s59oVTpsyaZQ/exec';
   var form = document.getElementById('rsvp-form');
   var thanks = document.getElementById('rsvp-thanks');
   form.addEventListener('submit', function (e) {
@@ -470,10 +471,19 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
       thanks.hidden = false; name.focus(); return;
     }
     var yes = document.getElementById('rsvp-yes').checked;
-    thanks.textContent = yes
+    var merci = yes
       ? 'Merci ' + name.value.trim() + ' ! Nous avons hâte de vous voir le 7 août.'
       : 'Merci ' + name.value.trim() + ' de nous avoir prévenus. Vous nous manquerez.';
-    thanks.hidden = false;
+    if (!SCRIPT_URL) { thanks.textContent = merci; thanks.hidden = false; return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+      .then(function () { thanks.textContent = merci; form.reset(); btn.textContent = 'Réponse envoyée'; })
+      .catch(function () {
+        thanks.textContent = "La réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-nous.";
+        btn.disabled = false; btn.textContent = 'Envoyer ma réponse';
+      })
+      .finally(function () { thanks.hidden = false; });
   });
 })();
 </script>
