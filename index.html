@@ -34,6 +34,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.6; font-weight: 500; }
@@ -154,6 +155,10 @@ legend { font-weight: 700; font-size: 18px; color: var(--title); margin-bottom: 
 .choices input { width: auto; accent-color: var(--accent); margin: 0; }
 button { font: inherit; font-size: 19px; font-weight: 700; background: var(--title); color: #fff; border: 0; border-radius: 999px; padding: 14px 30px; cursor: pointer; justify-self: start; }
 button:hover { filter: brightness(1.08); }
+.plusone-box { border-left: 3px solid var(--soft); padding: 4px 0 4px 18px; display: grid; gap: 16px; }
+.plusone-title { margin: 0; font-family: var(--caps); font-size: 18px; letter-spacing: .12em; font-weight: 600; color: var(--title); }
+.field-note { margin: -4px 0 4px; }
+.kids { max-width: 260px; }
 .thanks { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 0; }
 
 /* Photos */
@@ -252,12 +257,13 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
       <div>
         <p class="kicker">Le week-end</p>
         <h2>Programme</h2>
+        <p class="note"><em>Les horaires sont donnés à titre indicatif. En cas de changement, le site sera mis à jour.</em></p>
         <p class="day">Samedi 7 août</p>
         <ol class="timeline">
-          <li><time>14h00</time><div><h3>Mariage civil</h3><p>Mairie de Puymoyen. La salle est petite, tout le monde ne pourra pas rentrer, mais des fenêtres permettent de voir la cérémonie. Si vous le souhaitez, vous pouvez nous retrouver à l'Église. <span class="todo">horaire à confirmer</span></p></div></li>
-          <li><time>15h00</time><div><h3>Cérémonie religieuse</h3><p>Église de Puymoyen, juste après la mairie.</p></div></li>
-          <li><time>16h30</time><div><h3>Vin d'honneur</h3><p>Château de la Pouyade. <span class="todo">horaire à confirmer</span></p></div></li>
-          <li><time>19h30</time><div><h3>Dîner</h3><p>Château de la Pouyade. <span class="todo">horaire à confirmer</span></p></div></li>
+          <li><time>15h45</time><div><h3>Mariage civil</h3><p>Mairie de Puymoyen. La salle est petite, tout le monde ne pourra pas rentrer, mais des fenêtres permettent de voir la cérémonie. Si vous le souhaitez, vous pouvez nous retrouver à l'Église.</p></div></li>
+          <li><time>16h30</time><div><h3>Cérémonie religieuse</h3><p>Église de Puymoyen, juste après la mairie.</p></div></li>
+          <li><time>18h00</time><div><h3>Vin d'honneur</h3><p>Château de la Pouyade.</p></div></li>
+          <li><time>20h00</time><div><h3>Dîner</h3><p>Château de la Pouyade.</p></div></li>
           <li><time>23h00</time><div><h3>Soirée dansante</h3><p>Jusqu'au bout de la nuit.</p></div></li>
         </ol>
         <p class="day">Dimanche 8 août</p>
@@ -309,9 +315,10 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
         <p class="lead">Le Château de la Pouyade propose des chambres sur place, réparties entre le château, la résidence de l'Internat et un chalet. Elles sont en très bon état et à un prix abordable.</p>
         <div class="facts">
           <div><strong>≈ 40</strong><span>chambres sur place</span></div>
-          <div><strong>3</strong><span>bâtiments : château, Internat, chalet</span></div>
-          <div><strong><span class="todo">à venir</span></strong><span>prix par nuit</span></div>
+          <div><strong>90 €</strong><span>la première nuit</span></div>
+          <div><strong>55 €</strong><span>la 2<sup>e</sup> nuit, pour ceux qui souhaitent passer plus de temps dans la région</span></div>
         </div>
+        <p><strong>Chambres familiales :</strong> certaines chambres peuvent accueillir un lit supplémentaire pour les enfants. <span class="todo">prix à confirmer</span></p>
         <p class="reco"><strong>Nous vous recommandons vivement de dormir sur place.</strong> Les prix sont corrects, et vous n'aurez pas de route à faire après la soirée : pas de souci de sécurité, vous pouvez profiter de la fête jusqu'au bout.</p>
         <h3>Comment réserver</h3>
         <ol class="steps">
@@ -336,7 +343,6 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
           <h3>Venir</h3>
           <p>Puymoyen est à une dizaine de minutes au sud d'Angoulême.</p>
           <p>En train, la gare d'Angoulême est desservie par le TGV depuis Paris et Bordeaux.</p>
-          <p><span class="todo">Navette ou covoiturage : à préciser</span></p>
         </div>
         <div class="info">
           <h3>Se garer</h3>
@@ -381,14 +387,29 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
               <label><input type="radio" id="rsvp-no" name="attending" value="non"> Non, malheureusement</label>
             </div>
           </fieldset>
-          <div class="row">
-            <label for="rsvp-adults">Nombre d'adultes
-              <select id="rsvp-adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          <fieldset>
+            <legend>Venez-vous accompagné(e) d'un +1 ?</legend>
+            <p class="note field-note">Seuls les +1 nommés sur votre invitation sont conviés.</p>
+            <div class="choices">
+              <label><input type="radio" id="rsvp-plusone-yes" name="plusone" value="oui"> Oui</label>
+              <label><input type="radio" id="rsvp-plusone-no" name="plusone" value="non" checked> Non</label>
+            </div>
+          </fieldset>
+          <div class="plusone-box" id="plusone-fields" hidden>
+            <p class="plusone-title">Votre +1</p>
+            <label for="rsvp-plusone-name">Nom et prénom de votre +1
+              <input id="rsvp-plusone-name" name="plusone_name" type="text">
             </label>
-            <label for="rsvp-kids">Nombre d'enfants
-              <select id="rsvp-kids" name="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <label for="rsvp-plusone-email">E-mail de votre +1
+              <input id="rsvp-plusone-email" name="plusone_email" type="email">
+            </label>
+            <label for="rsvp-plusone-diet">Régime alimentaire ou allergies de votre +1
+              <input id="rsvp-plusone-diet" name="plusone_diet" type="text" placeholder="Végétarien, sans gluten, allergie aux fruits à coque…">
             </label>
           </div>
+          <label for="rsvp-kids" class="kids">Nombre d'enfants
+            <select id="rsvp-kids" name="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </label>
           <fieldset>
             <legend>Serez-vous des nôtres pour le brunch ?</legend>
             <div class="choices">
@@ -403,7 +424,7 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
               <label><input type="radio" id="rsvp-stay-no" name="stay" value="non" checked> Non merci</label>
             </div>
           </fieldset>
-          <label for="rsvp-diet">Régime alimentaire ou allergies
+          <label for="rsvp-diet">Votre régime alimentaire ou allergies
             <input id="rsvp-diet" name="diet" type="text" placeholder="Végétarien, sans gluten, allergie aux fruits à coque…">
           </label>
           <label for="rsvp-msg">Un petit mot pour nous
@@ -422,7 +443,7 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
       <h2>Questions fréquentes</h2>
       <details><summary>Les enfants sont-ils les bienvenus ?</summary><p>Oui, les enfants sont les bienvenus ! Indiquez leur nombre dans le formulaire de réponse.</p></details>
       <details><summary>Puis-je venir accompagné(e) ?</summary><p>Seuls les +1 nommés sur votre invitation sont conviés. En cas de doute, demandez-nous.</p></details>
-      <details><summary>Faut-il assister aux deux cérémonies ?</summary><p>Non. La salle de la mairie est petite et tout le monde ne pourra pas rentrer, mais des fenêtres permettent de voir la cérémonie. Si vous le souhaitez, vous pouvez nous retrouver directement à l'église à 15h.</p></details>
+      <details><summary>Faut-il assister aux deux cérémonies ?</summary><p>Non, ceux qui le souhaitent peuvent venir seulement à l'église, à 16h30.</p></details>
       <details><summary>Y aura-t-il un brunch le lendemain ?</summary><p>Oui, le dimanche 8 août à 12h, au Château de la Pouyade. Dites-nous si vous serez là dans le formulaire RSVP.</p></details>
     </div>
   </section>
@@ -450,7 +471,7 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
 
 <script>
 (function () {
-  var target = Date.UTC(2027, 7, 7, 13, 0, 0); // 7 août 2027, 15h heure de Paris
+  var target = Date.UTC(2027, 7, 7, 13, 45, 0); // 7 août 2027, 15h45 heure de Paris
   function tick() {
     var ms = Math.max(0, target - Date.now());
     document.getElementById('cd-days').textContent = Math.floor(ms / 86400000);
@@ -463,12 +484,26 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3tJvxSmECwW-Gk4uDHwYy7B5DMdmPKJJMrmAEXsic0C23LKsF-4eJe_s59oVTpsyaZQ/exec';
   var form = document.getElementById('rsvp-form');
   var thanks = document.getElementById('rsvp-thanks');
+  var plusOneBox = document.getElementById('plusone-fields');
+  function syncPlusOne() {
+    var on = document.getElementById('rsvp-plusone-yes').checked;
+    plusOneBox.hidden = !on;
+    if (!on) { document.getElementById('rsvp-plusone-name').value = ''; document.getElementById('rsvp-plusone-email').value = ''; document.getElementById('rsvp-plusone-diet').value = ''; }
+  }
+  form.querySelectorAll('input[name="plusone"]').forEach(function (r) { r.addEventListener('change', syncPlusOne); });
+  syncPlusOne();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('rsvp-name');
     if (!name.value.trim()) {
       thanks.textContent = 'Indiquez votre nom pour que nous sachions qui répond.';
       thanks.hidden = false; name.focus(); return;
+    }
+    var plusOneName = document.getElementById('rsvp-plusone-name');
+    if (document.getElementById('rsvp-plusone-yes').checked && !plusOneName.value.trim()) {
+      thanks.textContent = 'Indiquez le nom et prénom de votre +1.';
+      thanks.hidden = false; plusOneName.focus(); return;
     }
     var yes = document.getElementById('rsvp-yes').checked;
     var merci = yes
@@ -478,7 +513,7 @@ footer .mono { white-space: normal; font-size: clamp(40px, 11vw, 54px); display:
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Envoi en cours…';
     fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
-      .then(function () { thanks.textContent = merci; form.reset(); btn.textContent = 'Réponse envoyée'; })
+      .then(function () { thanks.textContent = merci; form.reset(); syncPlusOne(); btn.textContent = 'Réponse envoyée'; })
       .catch(function () {
         thanks.textContent = "La réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-nous.";
         btn.disabled = false; btn.textContent = 'Envoyer ma réponse';
